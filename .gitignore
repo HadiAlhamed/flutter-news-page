@@ -49,3 +49,5 @@ ios/Runner/GeneratedPluginRegistrant.*
 # Symbolication/Obfuscation
 app.*.symbols
 app.*.map.json
+
+config.json
