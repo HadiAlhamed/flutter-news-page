@@ -8,7 +8,7 @@ class NewsGridDelegate extends SliverGridDelegate {
   SliverGridLayout getLayout(SliverConstraints constraints) {
     return NewsGridLayout(
       crossAxisExtent: constraints.crossAxisExtent,
-      itemHeight: 300.0, //height of the news card
+      itemHeight: 280.0,
     );
   }
 
