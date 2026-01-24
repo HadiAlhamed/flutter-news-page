@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:task/core/network/news_api.dart';
 import 'package:task/features/news/news_model.dart';
@@ -9,9 +10,8 @@ class NewsController extends GetxController {
   //I think this is enough
   List<NewsModel> articles = <NewsModel>[];
   bool isLoading = false;
-  bool isMoreLoading = false; // For the bottom spinner
+  bool isMoreLoading = false;
   int _currentPage = 1;
-
   @override
   void onInit() {
     super.onInit();
@@ -61,9 +61,10 @@ class NewsController extends GetxController {
     } catch (e) {
       Get.snackbar("Error", "Failed to fetch news");
     } finally {
+      debugPrint("finally reached");
       isLoading = false;
       isMoreLoading = false;
-      update(); // Rebuild everything to show new data
+      update(['news_list', 'bottom_spinner']);
     }
   }
 }
