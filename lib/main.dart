@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task/features/news/news_page.dart';
+import 'package:task/routes/app_pages.dart';
+import 'package:task/routes/app_routes.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -15,7 +17,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Swirl Task',
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: const NewsPage(),
+      initialRoute: Routes.NEWS,
+      getPages: AppPages.pages,
     );
   }
 }
