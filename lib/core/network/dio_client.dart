@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 class DioClient {
   static final DioClient _instance = DioClient._internal();
   late final Dio _dio;
-
+  final int pageSize = 22;
   factory DioClient() {
     return _instance;
   }
@@ -13,7 +13,7 @@ class DioClient {
     const String apiKey = String.fromEnvironment('NEWS_API_KEY');
     _dio = Dio(
       BaseOptions(
-        baseUrl: 'https://newsapi.org/v2/everything',
+        baseUrl: 'https://newsapi.org/v2/',
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
       ),
@@ -21,7 +21,10 @@ class DioClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
-          options.queryParameters.addAll({'apiKey': apiKey, 'pageSize': '22'});
+          options.queryParameters.addAll({
+            'apiKey': apiKey,
+            'pageSize': pageSize,
+          });
           return handler.next(options);
         },
         onError: (error, handler) {
