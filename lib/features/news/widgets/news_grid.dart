@@ -11,6 +11,7 @@ class NewsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final NewsController newsController = Get.find<NewsController>();
     return GridView.custom(
+      controller: newsController.scrollController,
       gridDelegate: NewsGridDelegate(),
       childrenDelegate: SliverChildBuilderDelegate(
         (context, index) =>

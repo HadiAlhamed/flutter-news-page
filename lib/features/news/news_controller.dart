@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task/core/network/news_api.dart';
 import 'package:task/features/news/news_model.dart';
@@ -12,10 +12,26 @@ class NewsController extends GetxController {
   bool isLoading = false;
   bool isMoreLoading = false;
   int _currentPage = 1;
+  final ScrollController scrollController = ScrollController();
+  bool hasNextPage = true;
   @override
   void onInit() {
     super.onInit();
+    _setupScrollListener();
     fetchNews(isInitial: true);
+  }
+
+  void _setupScrollListener() {
+    scrollController.addListener(() {
+      // Calculate how close we are to the bottom
+      double maxScroll = scrollController.position.maxScrollExtent;
+      double currentScroll = scrollController.position.pixels;
+      double delta =
+          200.0; // Threshold to start loading before reaching the end
+      if (hasNextPage && maxScroll - currentScroll <= delta) {
+        fetchNews();
+      }
+    });
   }
 
   void setIsLoading(bool value) {
@@ -30,7 +46,7 @@ class NewsController extends GetxController {
 
   void addArticles(List<NewsModel> newArticles) {
     if (articles.isEmpty) {
-      articles = newArticles;
+      articles.assignAll(newArticles);
     } else {
       articles.addAll(newArticles);
     }
@@ -55,7 +71,8 @@ class NewsController extends GetxController {
       if (results.isNotEmpty) {
         addArticles(results);
         _currentPage++; //meaning there are more articles to fetch
-      } else if (!isInitial) {
+      } else {
+        hasNextPage = false;
         Get.snackbar("Info", "No more news available");
       }
     } catch (e) {
@@ -66,5 +83,11 @@ class NewsController extends GetxController {
       isMoreLoading = false;
       update(['news_list', 'bottom_spinner']);
     }
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose(); //dispose your controller to avoid memory leaks
+    super.onClose();
   }
 }
