@@ -76,10 +76,39 @@ class NewsGridLayout extends SliverGridLayout {
   }
 
   @override
-  int getMinChildIndexForScrollOffset(double scrollOffset) =>
-      (scrollOffset / itemHeight).floor() * 2;
+  int getMinChildIndexForScrollOffset(double scrollOffset) {
+    //  Find which row we are on globally
+    int rowIndex = (scrollOffset / itemHeight).floor();
+    // Find which cycle that row belongs to (Each cycle has 4 rows)
+    int cycleNumber = rowIndex ~/ 4;
+    int rowInCycle = rowIndex % 4;
+
+    //  Convert row back to a start index
+    // A cycle has 7 items. If we are past the first row of a cycle,
+    // we multiply rows by 2 (since rows 2,3,4 have 2 items each).
+    if (rowInCycle == 0) {
+      return cycleNumber * 7;
+    } else {
+      return (cycleNumber * 7) + 1 + ((rowInCycle - 1) * 2);
+    }
+  }
 
   @override
-  int getMaxChildIndexForScrollOffset(double scrollOffset) =>
-      (scrollOffset / itemHeight).ceil() * 2;
+  int getMaxChildIndexForScrollOffset(double scrollOffset) {
+    // We do the same as Min, but using .ceil() and adding a buffer
+    int rowIndex = (scrollOffset / itemHeight).ceil();
+    int cycleNumber = rowIndex ~/ 4;
+    int rowInCycle = rowIndex % 4;
+
+    int index;
+    if (rowInCycle == 0) {
+      index = (cycleNumber * 7);
+    } else {
+      index = (cycleNumber * 7) + 1 + ((rowInCycle - 1) * 2) + 1;
+    }
+
+    // Return index + 1 or 2 to ensure the bottom-most items
+    // are fully rendered even if only 1 pixel is visible
+    return index + 1;
+  }
 }
