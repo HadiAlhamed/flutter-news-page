@@ -84,7 +84,7 @@ class NewsModel {
       'description': description,
       'url': url,
       'urlToImage': urlToImage,
-      'publishedAt': publishedAt.millisecondsSinceEpoch,
+      'publishedAt': publishedAt.toIso8601String(),
       'content': content,
     };
   }
@@ -99,9 +99,9 @@ class NewsModel {
       urlToImage: map['urlToImage'] != null
           ? map['urlToImage'] as String
           : null,
-      publishedAt: DateTime.fromMillisecondsSinceEpoch(
-        map['publishedAt'] as int,
-      ),
+      publishedAt:
+          DateTime.tryParse(map['publishedAt'] ?? '') ?? DateTime.now(),
+
       content: map['content'] != null ? map['content'] as String : null,
     );
   }
