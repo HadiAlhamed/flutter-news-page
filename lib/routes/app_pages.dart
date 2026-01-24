@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:task/features/news/bindings/news_binding.dart';
-import 'package:task/features/news/news_page.dart';
+import 'package:task/features/news/pages/article_page.dart';
+import 'package:task/features/news/pages/news_page.dart';
 import 'package:task/routes/app_routes.dart';
 
 class AppPages {
@@ -10,7 +11,6 @@ class AppPages {
       page: () => const NewsPage(),
       binding: NewsBindings(),
     ),
-
-    //add the article details page later
+    GetPage(name: Routes.ARTICLE_DETAIL, page: () => const ArticlePage()),
   ];
 }
