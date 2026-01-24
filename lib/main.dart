@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task/features/news/news_page.dart';
+import 'package:task/routes/app_pages.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,6 +17,7 @@ class MyApp extends StatelessWidget {
       title: 'Swirl Task',
       theme: ThemeData(primarySwatch: Colors.blue),
       home: const NewsPage(),
+      getPages: AppPages.pages,
     );
   }
 }
