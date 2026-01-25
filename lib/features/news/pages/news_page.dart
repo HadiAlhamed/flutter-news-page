@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task/features/news/controllers/news_controller.dart';
-import 'package:task/features/news/widgets/news_grid.dart';
+import 'package:my_news_app/features/news/controllers/news_controller.dart';
+import 'package:my_news_app/features/news/widgets/news_grid.dart';
 
 class NewsPage extends StatelessWidget {
   const NewsPage({super.key});

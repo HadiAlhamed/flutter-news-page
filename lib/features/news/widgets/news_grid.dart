@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task/features/news/controllers/news_controller.dart';
-import 'package:task/features/news/widgets/article_card.dart';
-import 'package:task/features/news/widgets/news_grid_delegate.dart';
+import 'package:my_news_app/features/news/controllers/news_controller.dart';
+import 'package:my_news_app/features/news/widgets/article_card.dart';
+import 'package:my_news_app/features/news/widgets/news_grid_delegate.dart';
 
 class NewsGrid extends StatelessWidget {
   const NewsGrid({super.key});

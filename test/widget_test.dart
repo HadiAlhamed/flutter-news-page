@@ -1,30 +1,22 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:task/main.dart';
+import 'package:my_news_app/core/network/news_api.dart';
+import 'package:my_news_app/features/news/models/news_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test(
+    'getNewsArticles should return list of articles or throw error',
+    () async {
+      final service = NewsApi(); // Your service class
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      try {
+        final articles = await service.getNewsArticles(page: 1);
+        expect(articles, isA<List<NewsModel>>());
+        print("Found ${articles.length} articles");
+      } catch (e) {
+        // This proves your rethrow works!
+        print("Caught expected error: $e");
+        fail("API call failed, but at least we caught the error: $e");
+      }
+    },
+  );
 }

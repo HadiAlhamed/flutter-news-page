@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:task/core/network/api_endpoints.dart';
-import 'package:task/core/network/dio_client.dart';
-import 'package:task/features/news/models/news_model.dart';
+import 'package:my_news_app/core/network/api_endpoints.dart';
+import 'package:my_news_app/core/network/dio_client.dart';
+import 'package:my_news_app/features/news/models/news_model.dart';
 
 class NewsApi {
   final DioClient _dioClient = DioClient();

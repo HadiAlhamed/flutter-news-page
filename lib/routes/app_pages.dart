@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:task/features/news/bindings/news_binding.dart';
-import 'package:task/features/news/pages/article_page.dart';
-import 'package:task/features/news/pages/news_page.dart';
-import 'package:task/routes/app_routes.dart';
+import 'package:my_news_app/features/news/bindings/news_binding.dart';
+import 'package:my_news_app/features/news/pages/article_page.dart';
+import 'package:my_news_app/features/news/pages/news_page.dart';
+import 'package:my_news_app/routes/app_routes.dart';
 
 class AppPages {
   static final pages = [

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task/routes/app_pages.dart';
-import 'package:task/routes/app_routes.dart';
+import 'package:my_news_app/routes/app_pages.dart';
+import 'package:my_news_app/routes/app_routes.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
