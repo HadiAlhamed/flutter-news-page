@@ -38,8 +38,8 @@ class NewsModel {
   final Source source;
   final String? author;
   final String title;
-  final String description;
-  final String url;
+  final String? description;
+  final String? url;
   final String? urlToImage;
   final DateTime publishedAt;
   final String? content;
@@ -94,8 +94,8 @@ class NewsModel {
       source: Source.fromJson(map['source'] as Map<String, dynamic>),
       author: map['author'] != null ? map['author'] as String : null,
       title: map['title'] as String,
-      description: map['description'] as String,
-      url: map['url'] as String,
+      description: map['description'] as String?,
+      url: map['url'] as String?,
       urlToImage: map['urlToImage'] != null
           ? map['urlToImage'] as String
           : null,

@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:task/features/news/news_model.dart';
+import 'package:get/get.dart';
+import 'package:task/features/news/models/news_model.dart';
+import 'package:task/routes/app_routes.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class ArticleCard extends StatelessWidget {
@@ -11,7 +13,9 @@ class ArticleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        Get.toNamed(Routes.ARTICLE_DETAIL, arguments: article);
+      },
       child: Card(
         elevation: 5,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -20,9 +24,7 @@ class ArticleCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CachedNetworkImage(
-              imageUrl:
-                  article.urlToImage ??
-                  'https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/236648_Ring_Battery_Doorbell_Plus_JTuohy_0012.webp?quality=90&strip=all&crop=0,10.732984293194,100,78.534031413613',
+              imageUrl: article.urlToImage ?? '',
               height: 120,
               width: double.infinity,
               fit: BoxFit.cover,
@@ -32,7 +34,7 @@ class ArticleCard extends StatelessWidget {
             ),
             //Scrollable Description
             Expanded(
-              flex: 3,
+              flex: 6,
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: _newsDescription(),
@@ -90,8 +92,8 @@ class ArticleCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           index % 7 == 0
-              ? (article.content ?? article.description)
-              : article.description,
+              ? (article.content ?? article.description ?? '')
+              : article.description ?? '',
           style: const TextStyle(fontSize: 13, color: Color(0xFF5F6368)),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

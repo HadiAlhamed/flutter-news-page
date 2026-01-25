@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:task/features/news/news_controller.dart';
+import 'package:task/features/news/controllers/news_controller.dart';
 import 'package:task/features/news/widgets/article_card.dart';
 import 'package:task/features/news/widgets/news_grid_delegate.dart';
 
