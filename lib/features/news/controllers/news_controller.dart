@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_news_app/core/network/news_api.dart';
@@ -11,6 +12,7 @@ class NewsController extends GetxController {
   List<NewsModel> articles = <NewsModel>[];
   bool isLoading = false;
   bool isMoreLoading = false;
+  bool hasInternetConnection = true;
   int _currentPage = 1;
   final ScrollController scrollController = ScrollController();
   bool hasNextPage = true;
@@ -67,7 +69,7 @@ class NewsController extends GetxController {
 
       // Fetch data ( 22 articles per page)
       final results = await _newsApi.getNewsArticles(page: _currentPage);
-
+      hasInternetConnection = true;
       if (results.isNotEmpty) {
         addArticles(results);
         _currentPage++; //meaning there are more articles to fetch
@@ -75,8 +77,14 @@ class NewsController extends GetxController {
         hasNextPage = false;
         Get.snackbar("Info", "No more news available");
       }
-    } catch (e) {
-      Get.snackbar("Error", "Failed to fetch news");
+    } catch (error) {
+      if (error is DioException &&
+          error.type == DioExceptionType.connectionTimeout) {
+        hasInternetConnection = false;
+        Get.snackbar("Error", "Connection timed out. Please try again.");
+      } else {
+        Get.snackbar("Error", "Failed to get news");
+      }
     } finally {
       isLoading = false;
       isMoreLoading = false;
