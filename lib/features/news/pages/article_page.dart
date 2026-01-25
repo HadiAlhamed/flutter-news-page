@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task/features/news/news_model.dart';
@@ -21,11 +22,14 @@ class ArticlePage extends StatelessWidget {
             flexibleSpace: FlexibleSpaceBar(
               background: Hero(
                 tag: article.url ?? '${article.hashCode}',
-                child: Image.network(
-                  article.urlToImage ?? '',
+                child: CachedNetworkImage(
+                  imageUrl: article.urlToImage ?? '',
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Icon(Icons.broken_image, size: 100),
+                  // This shows WHILE the image is downloading
+                  placeholder: (context, url) =>
+                      const Center(child: CircularProgressIndicator()),
+                  // This shows IF the download fails
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
               ),
             ),
