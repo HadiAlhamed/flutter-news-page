@@ -23,14 +23,18 @@ class ArticleCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CachedNetworkImage(
-              imageUrl: article.urlToImage ?? '',
-              height: 120,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              progressIndicatorBuilder: (_, __, progress) =>
-                  LinearProgressIndicator(value: progress.progress),
-              errorWidget: (_, __, ___) => const Icon(Icons.error),
+            Hero(
+              tag: article.url ?? '${article.hashCode}',
+
+              child: CachedNetworkImage(
+                imageUrl: article.urlToImage ?? '',
+                height: 120,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                progressIndicatorBuilder: (_, __, progress) =>
+                    LinearProgressIndicator(value: progress.progress),
+                errorWidget: (_, __, ___) => const Icon(Icons.error),
+              ),
             ),
             //Scrollable Description
             Expanded(
