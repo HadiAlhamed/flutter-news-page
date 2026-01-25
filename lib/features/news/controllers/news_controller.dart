@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task/core/network/news_api.dart';
-import 'package:task/features/news/news_model.dart';
+import 'package:task/features/news/models/news_model.dart';
 
 class NewsController extends GetxController {
   final NewsApi _newsApi = NewsApi();
