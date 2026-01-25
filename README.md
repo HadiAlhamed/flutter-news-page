@@ -17,12 +17,16 @@ A production-ready news application built with the Flutter Framework, focusing o
 The project follows a **Feature-First Clean Architecture** approach:
 
 ```text
-lib/features/news/
-├── bindings/       # Dependency Injection (NewsBinding)
-├── controllers/    # Business Logic (NewsController) & Pagination
-├── models/         # Data Transfer Objects (NewsModel)
-├── pages/          # View Layer (Sliver-based layouts)
-└── widgets/        # Custom SliverGridDelegate & UI Components
+lib/
+├── core/
+│   └── network/      # DioClient & API Endpoints
+├── features/
+│   └── news/
+│       ├── bindings/    # GetX Dependency Injection
+│       ├── controllers/ # Business Logic & Pagination
+│       ├── models/      # NewsModel & JSON Parsing
+│       ├── pages/       # NewsGrid & ArticleDetail Views
+│       └── widgets/     # Custom GridDelegate & UI Components
 
 ```
 
@@ -78,10 +82,10 @@ The `ArticlePage` utilizes a `CustomScrollView` to coordinate between a `SliverA
 
 1. **Dependency Injection:** Initialize the `NewsBinding` within the `GetPage` declaration to ensure the `NewsController` is available in the memory heap before the view is built.
 2. **Environment:** Ensure `sdk: ^3.9.2` is installed.
-3. **Execution:**
+3. **Execution:** To run the app, you must provide your NewsAPI key using the --dart-define flag:
 ```bash
 flutter pub get
-flutter run --release # Recommended for testing Sliver performance
+flutter run --dart-define=NEWS_API_KEY=YOUR_KEY_HERE
 
 ```
 
