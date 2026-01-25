@@ -1,16 +1,87 @@
-# task
 
-A new Flutter project.
+# News Aggregator - Flutter Technical Implementation
 
-## Getting Started
+A production-ready news application built with the Flutter Framework, focusing on custom viewport rendering, reactive state management, and efficient network caching.
 
-This project is a starting point for a Flutter application.
+## 🛠 Tech Stack & Dependencies
 
-A few resources to get you started if this is your first Flutter project:
+* **State Management:** `Get` (GetX) for reactive state, dependency injection, and route management.
+* **Networking:** `Dio` for asynchronous HTTP requests and interceptors.
+* **Image Handling:** `cached_network_image` for disk caching and memory management.
+* **Utilities:** `timeago` for timestamp parsing and `url_launcher` for external intent handling.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🏗 Architectural Pattern
+
+The project follows a **Feature-First Clean Architecture** approach:
+
+```text
+lib/features/news/
+├── bindings/       # Dependency Injection (NewsBinding)
+├── controllers/    # Business Logic (NewsController) & Pagination
+├── models/         # Data Transfer Objects (NewsModel)
+├── pages/          # View Layer (Sliver-based layouts)
+└── widgets/        # Custom SliverGridDelegate & UI Components
+
+```
+
+---
+
+## 📐 Technical Deep Dive: Custom Viewport Rendering
+
+The core of the application is a custom `SliverGridDelegate` that handles an asymmetric layout. Unlike standard grids, this implementation manages a **7-item cycle** across **4 rows**.
+
+### 1. Geometry Calculation
+
+The grid uses a repeating cycle where:
+
+* **Row 0:** 1 Item (Full Width)
+* **Row 1-3:** 2 Items (50% Width)
+* **Total height per cycle:** 
+
+### 2. Viewport Virtualization Fix
+
+To prevent "white-screen" rendering issues during rapid scrolling, the `getMinChildIndexForScrollOffset` was overridden to map pixel offsets to specific indices in the 7-item cycle:
+
+```dart
+// Row mapping logic
+int rowIndex = (scrollOffset / itemHeight).floor();
+int cycleNumber = rowIndex ~/ 4;
+int rowInCycle = rowIndex % 4;
+// Index mapping
+return (cycleNumber * 7) + (rowInCycle == 0 ? 0 : 1 + (rowInCycle - 1) * 2);
+
+```
+
+This ensures the `SliverMultiBoxAdaptorElement` correctly identifies which children are "in-view" even when row heights and item counts are non-uniform.
+
+---
+
+## 🚦 Features Implementation
+
+### Pagination Logic
+
+The `NewsController` implements a scroll-listening guard. It monitors the `ScrollController` position and triggers a fetch for the next page when the `pixels` reach 90% of `maxScrollExtent`, preventing redundant API calls via a `loading` flag.
+
+### Shared Element Transitions
+
+`Hero` widgets are used for spatial consistency. The `article.url` is utilized as the unique `tag` to map thumbnails from the `SliverGrid` to the `SliverAppBar` background in the `ArticlePage`.
+
+### Sliver Coordination
+
+The `ArticlePage` utilizes a `CustomScrollView` to coordinate between a `SliverAppBar` and a `SliverToBoxAdapter`. This allows the header to respond to scroll deltas from the body, enabling the "pinned" and "expanded" height transitions.
+
+---
+
+## 💻 Setup and Initialization
+
+1. **Dependency Injection:** Initialize the `NewsBinding` within the `GetPage` declaration to ensure the `NewsController` is available in the memory heap before the view is built.
+2. **Environment:** Ensure `sdk: ^3.9.2` is installed.
+3. **Execution:**
+```bash
+flutter pub get
+flutter run --release # Recommended for testing Sliver performance
+
+```
+
