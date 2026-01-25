@@ -5,12 +5,14 @@ class DioClient {
   static final DioClient _instance = DioClient._internal();
   late final Dio _dio;
   final int pageSize = 22;
+
   factory DioClient() {
     return _instance;
   }
 
   DioClient._internal() {
     const String apiKey = String.fromEnvironment('NEWS_API_KEY');
+
     _dio = Dio(
       BaseOptions(
         baseUrl: 'https://newsapi.org/v2/',
@@ -18,6 +20,7 @@ class DioClient {
         receiveTimeout: const Duration(seconds: 10),
       ),
     );
+
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
@@ -28,18 +31,22 @@ class DioClient {
           return handler.next(options);
         },
         onError: (error, handler) {
-          // Global Error Logic
-          if (error.type == DioExceptionType.connectionTimeout) {
-            debugPrint("Check your internet connection.");
-          } else if (error.response?.statusCode == 401) {
-            debugPrint("API Key is invalid or expired.");
+          if (kDebugMode) {
+            if (error.type == DioExceptionType.connectionTimeout) {
+              debugPrint("Check your internet connection.");
+            } else if (error.response?.statusCode == 401) {
+              debugPrint("API Key is invalid or expired.");
+            }
           }
           return handler.next(error);
         },
       ),
     );
 
-    _dio.interceptors.add(LogInterceptor(responseBody: true));
+    // Only log networking in debug mode to keep the submission professional
+    if (kDebugMode) {
+      _dio.interceptors.add(LogInterceptor(responseBody: true));
+    }
   }
 
   Dio get dio => _dio;

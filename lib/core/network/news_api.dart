@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:task/core/network/api_endpoints.dart';
 import 'package:task/core/network/dio_client.dart';
 import 'package:task/features/news/models/news_model.dart';
@@ -12,11 +12,17 @@ class NewsApi {
         ApiEndpoints.topHeadlines,
         queryParameters: {'page': page, 'language': 'en'},
       );
+
       if (response.statusCode == 200) {
-        debugPrint("Fetched data successfully for page $page");
+        if (kDebugMode) {
+          debugPrint("Fetched data successfully for page $page");
+        }
+
         final data = response.data;
-        final ariticles = data['articles'] as List<dynamic>;
-        return ariticles
+        // Ensure articles is treated as a List
+        final articlesList = data['articles'] as List? ?? [];
+
+        return articlesList
             .map(
               (article) => NewsModel.fromJson(article as Map<String, dynamic>),
             )
@@ -25,7 +31,9 @@ class NewsApi {
         throw Exception("Server Error: ${response.statusCode}");
       }
     } catch (err) {
-      debugPrint("Error fetching news: $err");
+      if (kDebugMode) {
+        debugPrint("Error fetching news: $err");
+      }
       rethrow;
     }
   }

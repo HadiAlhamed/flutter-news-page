@@ -78,7 +78,6 @@ class NewsController extends GetxController {
     } catch (e) {
       Get.snackbar("Error", "Failed to fetch news");
     } finally {
-      debugPrint("finally reached");
       isLoading = false;
       isMoreLoading = false;
       update(['news_list', 'bottom_spinner']);
