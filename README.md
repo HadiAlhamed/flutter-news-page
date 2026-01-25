@@ -19,14 +19,17 @@ The project follows a **Feature-First Clean Architecture** approach:
 ```text
 lib/
 ├── core/
-│   └── network/      # DioClient & API Endpoints
+│   └── network/        # DioClient, Interceptors, and API Endpoints
+├── routes/
+│   ├── app_pages.dart  # Mapping of Routes to Pages/Bindings
+│   └── app_routes.dart # String constants for route names
 ├── features/
 │   └── news/
-│       ├── bindings/    # GetX Dependency Injection
-│       ├── controllers/ # Business Logic & Pagination
-│       ├── models/      # NewsModel & JSON Parsing
-│       ├── pages/       # NewsGrid & ArticleDetail Views
-│       └── widgets/     # Custom GridDelegate & UI Components
+│       ├── bindings/   # Dependency Injection (NewsBinding)
+│       ├── controllers/# Business Logic (NewsController) & Pagination logic
+│       ├── models/     # Data Transfer Objects (NewsModel)
+│       ├── pages/      # View Layer (Sliver-based layouts)
+│       └── widgets/    # Custom SliverGridDelegate & UI Components
 
 ```
 
